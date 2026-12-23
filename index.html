@@ -537,6 +537,7 @@
       const closeModalBtn = document.getElementById('closeModalBtn');
 
       let lastFocusedEl = null;
+      let pushedHistory = false;
 
       players.forEach(function (player, idx) {
         const card = document.createElement('button');
@@ -597,6 +598,11 @@
         modal.classList.add('is-open');
         document.body.classList.add('modal-open');
 
+        if (!pushedHistory) {
+          history.pushState({ playerOpen: true, slug: player.slug }, '', '#' + player.slug);
+          pushedHistory = true;
+        }
+
         const playPromise = modalVideo.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(function () {});
@@ -605,7 +611,7 @@
         requestVideoFullscreen();
       }
 
-      function closePlayer() {
+      function closePlayer(fromPopState) {
         if (!modal.classList.contains('is-open')) return;
 
         if (document.fullscreenElement) {
@@ -621,26 +627,41 @@
         modal.classList.remove('is-open');
         document.body.classList.remove('modal-open');
 
+        if (!fromPopState && pushedHistory) {
+          pushedHistory = false;
+          history.back();
+        } else {
+          pushedHistory = false;
+        }
+
         if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
           lastFocusedEl.focus();
         }
       }
 
-      closeModalBtn.addEventListener('click', closePlayer);
+      closeModalBtn.addEventListener('click', function () {
+        closePlayer(false);
+      });
 
       modal.addEventListener('click', function (e) {
         if (e.target === modal || e.target === modalStage) {
-          closePlayer();
+          closePlayer(false);
         }
       });
 
       modalVideo.addEventListener('webkitendfullscreen', function () {
-        closePlayer();
+        closePlayer(false);
+      });
+
+      window.addEventListener('popstate', function () {
+        if (modal.classList.contains('is-open')) {
+          closePlayer(true);
+        }
       });
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-          closePlayer();
+          closePlayer(false);
         }
       });
     })();
