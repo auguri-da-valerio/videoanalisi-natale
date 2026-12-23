@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07101e">
+  <title>Tanti Auguri da Valerio — Videoanalisi di Natale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #07101e;
+      --bg-surface: #0e1b30;
+      --bg-card: rgba(15, 29, 51, 0.78);
+      --border-subtle: rgba(230, 195, 122, 0.16);
+      --border-hover: rgba(230, 195, 122, 0.58);
+      --text-main: #f7f4ec;
+      --text-muted: #b8c2d1;
+      --gold: #e6c37a;
+      --gold-soft: rgba(230, 195, 122, 0.14);
+      --pine: #1d4d3c;
+      --crimson: #b83a3a;
+      --radius: 16px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 42% at 50% -6%, rgba(230, 195, 122, 0.16), transparent 68%),
+        radial-gradient(ellipse 60% 35% at 85% 12%, rgba(29, 77, 60, 0.22), transparent 62%),
+        radial-gradient(ellipse 50% 30% at 12% 20%, rgba(184, 58, 58, 0.12), transparent 60%),
+        linear-gradient(180deg, #0b162a 0%, #07101e 42%, #050b16 100%);
+      background-attachment: fixed;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Subtle festive snowfall */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 244, 236, 0.85) 0%, rgba(247, 244, 236, 0) 70%);
+      opacity: 0;
+      animation: snowfall var(--dur, 14s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -10px, 0);
+        opacity: 0;
+      }
+      10% {
+        opacity: var(--alpha, 0.45);
+      }
+      90% {
+        opacity: var(--alpha, 0.35);
+      }
+      100% {
+        transform: translate3d(var(--drift, 28px), 102vh, 0);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow-layer {
+        display: none;
+      }
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 195, 122, 0.32);
+      background: rgba(29, 77, 60, 0.28);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+      font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+      line-height: 1.12;
+      margin: 0 0 14px;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      margin: 0 auto 10px;
+      max-width: 540px;
+      font-size: clamp(1rem, 2.3vw, 1.14rem);
+      line-height: 1.55;
+      color: #e3dfd4;
+    }
+
+    .hero-hint {
+      margin: 0 auto;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 26px auto 0;
+      max-width: 320px;
+      opacity: 0.85;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(230, 195, 122, 0.55), transparent);
+    }
+
+    /* Gallery Grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 560px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+    }
+
+    @media (min-width: 920px) {
+      .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+      }
+    }
+
+    .card {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 14px 14px 16px;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      background: rgba(19, 36, 62, 0.92);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(230, 195, 122, 0.24);
+      outline: none;
+    }
+
+    .card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text-main);
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.82;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #060d18;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.36s ease;
+    }
+
+    .card:hover .thumb-wrap img {
+      transform: scale(1.04);
+    }
+
+    .thumb-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 16, 30, 0.05) 0%, rgba(7, 16, 30, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    .play-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(7, 16, 30, 0.68);
+      border: 1.5px solid rgba(230, 195, 122, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.24s ease, background-color 0.24s ease, border-color 0.24s ease;
+    }
+
+    .play-badge svg {
+      width: 20px;
+      height: 20px;
+      margin-left: 3px;
+      fill: currentColor;
+    }
+
+    .card:hover .play-badge,
+    .card:focus-visible .play-badge {
+      transform: translate(-50%, -50%) scale(1.09);
+      background: rgba(184, 58, 58, 0.9);
+      border-color: var(--gold);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(230, 195, 122, 0.14);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+    }
+
+    .footer span {
+      color: var(--gold);
+    }
+
+    /* Fullscreen Modal Player */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(4, 8, 16, 0.96);
+      display: none;
+      flex-direction: column;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .modal.is-open {
+      display: flex;
+    }
+
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 195, 122, 0.34);
+      background: rgba(15, 29, 51, 0.85);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-action:hover,
+    .btn-action:focus-visible {
+      background: rgba(230, 195, 122, 0.18);
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    .btn-close {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      justify-content: center;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .modal-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: 0;
+    }
+
+    .modal-stage video {
+      width: 100%;
+      max-width: 100%;
+      max-height: calc(100dvh - 88px);
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: #000;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      outline: none;
+    }
+
+    @media (max-width: 520px) {
+      .page-wrap {
+        padding: 32px 16px 48px;
+      }
+      .hero {
+        margin-bottom: 32px;
+      }
+      .btn-action span.label-download {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true" id="snowLayer"></div>
+
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1.5l2.6 7.4L22 11.5l-7.4 2.6L12 21.5l-2.6-7.4L2 11.5l7.4-2.6L12 1.5z"/>
+        </svg>
+        Buon Natale
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1.5l2.6 7.4L22 11.5l-7.4 2.6L12 21.5l-2.6-7.4L2 11.5l7.4-2.6L12 1.5z"/>
+        </svg>
+      </div>
+      <h1>Tanti auguri da Valerio</h1>
+      <p class="hero-subtitle">Ecco le vostre videoanalisi in regalo per Natale.</p>
+      <p class="hero-hint">Tocca un nome per guardare il video a schermo intero.</p>
+
+      <div class="divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="10.5" stroke="#e6c37a" stroke-width="1.35" opacity="0.9"/>
+          <path d="M6.8 6.8C10.5 10.2 10.5 17.8 6.8 21.2" stroke="#e6c37a" stroke-width="1.25" stroke-linecap="round"/>
+          <path d="M21.2 6.8C17.5 10.2 17.5 17.8 21.2 21.2" stroke="#e6c37a" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+        <span class="divider-line"></span>
+      </div>
+    </header>
+
+    <section class="gallery" id="gallery" aria-label="Videoanalisi dei giocatori"></section>
+
+    <footer class="footer">
+      Buone Feste e buon tennis <span>✦</span> Valerio
+    </footer>
+  </main>
+
+  <div class="modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-bar">
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-actions">
+        <a class="btn-action" id="downloadBtn" href="#" download aria-label="Scarica video">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span class="label-download">Scarica</span>
+        </a>
+        <button type="button" class="btn-action btn-close" id="closeModalBtn" aria-label="Chiudi video">✕</button>
+      </div>
+    </div>
+    <div class="modal-stage" id="modalStage">
+      <video id="modalVideo" controls playsinline preload="auto"></video>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const players = [
+        { name: 'Claudia',   slug: 'claudia',   video: 'videos/claudia-v01.mp4',   thumb: 'thumbs/claudia.jpg' },
+        { name: 'Donato',    slug: 'donato',    video: 'videos/donato-v01.mp4',    thumb: 'thumbs/donato.jpg' },
+        { name: 'Franco',    slug: 'franco',    video: 'videos/franco-v01.mp4',    thumb: 'thumbs/franco.jpg' },
+        { name: 'Ilaria',    slug: 'ilaria',    video: 'videos/ilaria-v01.mp4',    thumb: 'thumbs/ilaria.jpg' },
+        { name: 'Irene',     slug: 'irene',     video: 'videos/irene-v01.mp4',     thumb: 'thumbs/irene.jpg' },
+        { name: 'Lorenzo',   slug: 'lorenzo',   video: 'videos/lorenzo-v01.mp4',   thumb: 'thumbs/lorenzo.jpg' },
+        { name: 'Marchino',  slug: 'marchino',  video: 'videos/marchino-v01.mp4',  thumb: 'thumbs/marchino.jpg' },
+        { name: 'Marcone',   slug: 'marcone',   video: 'videos/marcone-v01.mp4',   thumb: 'thumbs/marcone.jpg' },
+        { name: 'Matteo',    slug: 'matteo',    video: 'videos/matteo-v01.mp4',    thumb: 'thumbs/matteo.jpg' },
+        { name: 'Michelino', slug: 'michelino', video: 'videos/michelino-v01.mp4', thumb: 'thumbs/michelino.jpg' },
+        { name: 'Nicola',    slug: 'nicola',    video: 'videos/nicola-v01.mp4',    thumb: 'thumbs/nicola.jpg' }
+      ];
+
+      // Subtle lightweight snowfall
+      const snowLayer = document.getElementById('snowLayer');
+      if (snowLayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        for (let i = 0; i < 20; i++) {
+          const flake = document.createElement('span');
+          flake.className = 'flake';
+          const size = 2.5 + ((i * 7) % 4);
+          flake.style.width = size + 'px';
+          flake.style.height = size + 'px';
+          flake.style.left = ((i * 19 + 7) % 98) + '%';
+          flake.style.setProperty('--dur', (12 + (i % 9) * 1.6) + 's');
+          flake.style.setProperty('--delay', (-1 * (i * 1.1)) + 's');
+          flake.style.setProperty('--drift', ((i % 2 === 0 ? 1 : -1) * (16 + (i % 5) * 8)) + 'px');
+          flake.style.setProperty('--alpha', (0.22 + (i % 4) * 0.08).toFixed(2));
+          snowLayer.appendChild(flake);
+        }
+      }
+
+      const gallery = document.getElementById('gallery');
+      const modal = document.getElementById('playerModal');
+      const modalStage = document.getElementById('modalStage');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalVideo = document.getElementById('modalVideo');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      let lastFocusedEl = null;
+
+      players.forEach(function (player, idx) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'card';
+        card.setAttribute('aria-label', 'Guarda la videoanalisi di ' + player.name);
+
+        const loadingAttr = idx < 3 ? 'eager' : 'lazy';
+        card.innerHTML =
+          '<div class="card-header">' +
+            '<span class="card-name">' + player.name + '</span>' +
+            '<span class="card-tag">Videoanalisi</span>' +
+          '</div>' +
+          '<div class="thumb-wrap">' +
+            '<img src="' + player.thumb + '" alt="Videoanalisi di ' + player.name + '" loading="' + loadingAttr + '" decoding="async">' +
+            '<div class="thumb-vignette"></div>' +
+            '<div class="play-badge" aria-hidden="true">' +
+              '<svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.64-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>' +
+            '</div>' +
+          '</div>';
+
+        card.addEventListener('click', function () {
+          openPlayer(player, card);
+        });
+
+        gallery.appendChild(card);
+      });
+
+      function requestVideoFullscreen() {
+        if (modalVideo.requestFullscreen) {
+          modalVideo.requestFullscreen().catch(function () {});
+        } else if (modalVideo.webkitRequestFullscreen) {
+          try { modalVideo.webkitRequestFullscreen(); } catch (e) {}
+        } else if (modalVideo.webkitEnterFullscreen) {
+          if (modalVideo.readyState >= 1) {
+            try { modalVideo.webkitEnterFullscreen(); } catch (e) {}
+          } else {
+            modalVideo.addEventListener('loadedmetadata', function onMeta() {
+              modalVideo.removeEventListener('loadedmetadata', onMeta);
+              if (modal.classList.contains('is-open')) {
+                try { modalVideo.webkitEnterFullscreen(); } catch (e) {}
+              }
+            });
+          }
+        }
+      }
+
+      function openPlayer(player, triggerEl) {
+        lastFocusedEl = triggerEl || null;
+        modalTitle.textContent = player.name;
+        downloadBtn.href = player.video;
+        downloadBtn.setAttribute('download', 'videoanalisi-' + player.slug + '.mp4');
+
+        modalVideo.poster = player.thumb;
+        modalVideo.src = player.video;
+        modalVideo.currentTime = 0;
+
+        modal.classList.add('is-open');
+        document.body.classList.add('modal-open');
+
+        const playPromise = modalVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {});
+        }
+
+        requestVideoFullscreen();
+      }
+
+      function closePlayer() {
+        if (!modal.classList.contains('is-open')) return;
+
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(function () {});
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          try { document.webkitExitFullscreen(); } catch (e) {}
+        }
+
+        modalVideo.pause();
+        modalVideo.removeAttribute('src');
+        modalVideo.load();
+
+        modal.classList.remove('is-open');
+        document.body.classList.remove('modal-open');
+
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      closeModalBtn.addEventListener('click', closePlayer);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal || e.target === modalStage) {
+          closePlayer();
+        }
+      });
+
+      modalVideo.addEventListener('webkitendfullscreen', function () {
+        closePlayer();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closePlayer();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
